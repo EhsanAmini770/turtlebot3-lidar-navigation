@@ -1,0 +1,208 @@
+<?xml version="1.0"?>
+<sdf version="1.7">
+  <world name="team_world_a">
+    <physics name="ode" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.3 -1</direction>
+    </light>
+
+    <model name="floor">
+      <static>true</static>
+      <link name="ground">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>8 6</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>8 6</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.57 0.58 0.60 1</ambient>
+            <diffuse>0.70 0.71 0.73 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="perimeter">
+      <static>true</static>
+      <link name="north">
+        <pose>0 2.20 0.35 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>6.12 0.12 0.70</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>6.12 0.12 0.70</size></box>
+          </geometry>
+          <material>
+            <ambient>0.34 0.39 0.44 1</ambient>
+            <diffuse>0.48 0.53 0.58 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="south">
+        <pose>0 -2.20 0.35 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>6.12 0.12 0.70</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>6.12 0.12 0.70</size></box>
+          </geometry>
+          <material>
+            <ambient>0.34 0.39 0.44 1</ambient>
+            <diffuse>0.48 0.53 0.58 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="east">
+        <pose>3.00 0 0.35 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>0.12 4.28 0.70</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>0.12 4.28 0.70</size></box>
+          </geometry>
+          <material>
+            <ambient>0.34 0.39 0.44 1</ambient>
+            <diffuse>0.48 0.53 0.58 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="west">
+        <pose>-3.00 0 0.35 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>0.12 4.28 0.70</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>0.12 4.28 0.70</size></box>
+          </geometry>
+          <material>
+            <ambient>0.34 0.39 0.44 1</ambient>
+            <diffuse>0.48 0.53 0.58 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="partitions">
+      <static>true</static>
+      <link name="north_screen">
+        <pose>-0.95 1.30 0.325 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>0.12 1.70 0.65</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>0.12 1.70 0.65</size></box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.26 0.43 1</ambient>
+            <diffuse>0.23 0.52 0.77 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="south_screen">
+        <pose>0.90 -1.30 0.325 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>0.12 1.70 0.65</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>0.12 1.70 0.65</size></box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.26 0.43 1</ambient>
+            <diffuse>0.23 0.52 0.77 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="loading_crates">
+      <static>true</static>
+      <link name="near_crate">
+        <pose>1.45 0 0.225 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>0.50 0.46 0.45</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>0.50 0.46 0.45</size></box>
+          </geometry>
+          <material>
+            <ambient>0.40 0.22 0.09 1</ambient>
+            <diffuse>0.76 0.43 0.16 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="far_crate">
+        <pose>1.95 0.40 0.275 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>0.46 0.46 0.55</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>0.46 0.46 0.55</size></box>
+          </geometry>
+          <material>
+            <ambient>0.40 0.22 0.09 1</ambient>
+            <diffuse>0.76 0.43 0.16 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="side_crate">
+        <pose>1.51 0.76 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>0.42 0.44 0.50</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>0.42 0.44 0.50</size></box>
+          </geometry>
+          <material>
+            <ambient>0.40 0.22 0.09 1</ambient>
+            <diffuse>0.76 0.43 0.16 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

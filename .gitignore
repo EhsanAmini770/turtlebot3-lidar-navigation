@@ -1,0 +1,17 @@
+# ROS/colcon build artifacts
+build/
+install/
+log/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+__pycache__/
+*.pyc
+
+# Generated maps
+*.pkl
+!ros2_ws/src/navigation_pkg/maps/warehouse.pkl
+!ros2_ws/src/navigation_pkg/maps/delivery_depot.pkl
+
+# Editor config
+.vscode/

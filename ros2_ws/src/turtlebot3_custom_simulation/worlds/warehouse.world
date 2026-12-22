@@ -1,0 +1,482 @@
+<?xml version="1.0"?>
+<sdf version="1.7">
+  <world name="warehouse">
+    <physics name="warehouse_ode" type="ode">
+      <max_step_size>0.002</max_step_size>
+      <real_time_update_rate>500</real_time_update_rate>
+    </physics>
+    <scene>
+      <ambient>0.55 0.56 0.61 1</ambient>
+      <background>0.17 0.20 0.24 1</background>
+      <shadows>false</shadows>
+    </scene>
+    <light name="overhead" type="directional">
+      <cast_shadows>false</cast_shadows>
+      <diffuse>0.83 0.83 0.80 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.25 0.35 -1</direction>
+    </light>
+    <gui fullscreen="0">
+      <camera name="warehouse_camera">
+        <pose>0 -7.5 8.0 0 0.82 1.5708</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+    <model name="concrete_floor">
+      <static>true</static>
+      <link name="slab">
+        <pose>0 0 -0.05 0 0 0</pose>
+        <collision name="body"><geometry><box><size>8 6 0.1</size></box></geometry></collision>
+        <visual name="surface">
+          <geometry><box><size>8 6 0.1</size></box></geometry>
+          <material><ambient>0.61 0.64 0.66 1</ambient><diffuse>0.61 0.64 0.66 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- The four walls and solid storage footprints are visible to the robot LiDAR. -->
+    <model name="warehouse_walls">
+      <static>true</static>
+      <link name="north">
+        <pose>0 2.65 0.33 0 0 0</pose>
+        <collision name="body"><geometry><box><size>7.42 0.12 0.66</size></box></geometry></collision>
+        <visual name="surface">
+          <geometry><box><size>7.42 0.12 0.66</size></box></geometry>
+          <material><ambient>0.37 0.42 0.47 1</ambient><diffuse>0.37 0.42 0.47 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="south">
+        <pose>0 -2.65 0.33 0 0 0</pose>
+        <collision name="body"><geometry><box><size>7.42 0.12 0.66</size></box></geometry></collision>
+        <visual name="surface">
+          <geometry><box><size>7.42 0.12 0.66</size></box></geometry>
+          <material><ambient>0.37 0.42 0.47 1</ambient><diffuse>0.37 0.42 0.47 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="west">
+        <pose>-3.65 0 0.33 0 0 0</pose>
+        <collision name="body"><geometry><box><size>0.12 5.18 0.66</size></box></geometry></collision>
+        <visual name="surface">
+          <geometry><box><size>0.12 5.18 0.66</size></box></geometry>
+          <material><ambient>0.37 0.42 0.47 1</ambient><diffuse>0.37 0.42 0.47 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="east">
+        <pose>3.65 0 0.33 0 0 0</pose>
+        <collision name="body"><geometry><box><size>0.12 5.18 0.66</size></box></geometry></collision>
+        <visual name="surface">
+          <geometry><box><size>0.12 5.18 0.66</size></box></geometry>
+          <material><ambient>0.37 0.42 0.47 1</ambient><diffuse>0.37 0.42 0.47 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="loading_dock_shutter">
+        <pose>-2.6 -2.586 0.33 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>1.25 0.012 0.63</size></box></geometry>
+          <material><ambient>0.54 0.59 0.64 1</ambient><diffuse>0.54 0.59 0.64 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="shutter_seam_0">
+        <pose>-2.6 -2.579 0.095 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>1.24 0.004 0.012</size></box></geometry>
+          <material><ambient>0.37 0.42 0.47 1</ambient><diffuse>0.37 0.42 0.47 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="shutter_seam_1">
+        <pose>-2.6 -2.579 0.187 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>1.24 0.004 0.012</size></box></geometry>
+          <material><ambient>0.37 0.42 0.47 1</ambient><diffuse>0.37 0.42 0.47 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="shutter_seam_2">
+        <pose>-2.6 -2.579 0.279 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>1.24 0.004 0.012</size></box></geometry>
+          <material><ambient>0.37 0.42 0.47 1</ambient><diffuse>0.37 0.42 0.47 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="shutter_seam_3">
+        <pose>-2.6 -2.579 0.371 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>1.24 0.004 0.012</size></box></geometry>
+          <material><ambient>0.37 0.42 0.47 1</ambient><diffuse>0.37 0.42 0.47 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="shutter_seam_4">
+        <pose>-2.6 -2.579 0.463 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>1.24 0.004 0.012</size></box></geometry>
+          <material><ambient>0.37 0.42 0.47 1</ambient><diffuse>0.37 0.42 0.47 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="shutter_seam_5">
+        <pose>-2.6 -2.579 0.555 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>1.24 0.004 0.012</size></box></geometry>
+          <material><ambient>0.37 0.42 0.47 1</ambient><diffuse>0.37 0.42 0.47 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="dispatch_door">
+        <pose>3.587 1.05 0.32 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.012 0.78 0.61</size></box></geometry>
+          <material><ambient>0.21 0.48 0.45 1</ambient><diffuse>0.21 0.48 0.45 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Floor paint and wall trim are visual only. -->
+    <model name="floor_markings">
+      <static>true</static>
+      <link name="loading_bay">
+        <pose>-2.6 -1.35 0.002 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.95 0.93 0.004</size></box></geometry>
+          <material><ambient>0.67 0.54 0.21 1</ambient><diffuse>0.67 0.54 0.21 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="dispatch_bay">
+        <pose>2.55 1.05 0.002 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.98 0.89 0.004</size></box></geometry>
+          <material><ambient>0.32 0.56 0.49 1</ambient><diffuse>0.32 0.56 0.49 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="aisle_mark_0">
+        <pose>-2.32 2.37 0.003 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.42 0.046 0.004</size></box></geometry>
+          <material><ambient>0.97 0.79 0.21 1</ambient><diffuse>0.97 0.79 0.21 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="aisle_mark_1">
+        <pose>-1.66 2.37 0.003 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.42 0.046 0.004</size></box></geometry>
+          <material><ambient>0.97 0.79 0.21 1</ambient><diffuse>0.97 0.79 0.21 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="aisle_mark_2">
+        <pose>-1 2.37 0.003 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.42 0.046 0.004</size></box></geometry>
+          <material><ambient>0.97 0.79 0.21 1</ambient><diffuse>0.97 0.79 0.21 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="aisle_mark_3">
+        <pose>-0.34 2.37 0.003 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.42 0.046 0.004</size></box></geometry>
+          <material><ambient>0.97 0.79 0.21 1</ambient><diffuse>0.97 0.79 0.21 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="aisle_mark_4">
+        <pose>0.32 2.37 0.003 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.42 0.046 0.004</size></box></geometry>
+          <material><ambient>0.97 0.79 0.21 1</ambient><diffuse>0.97 0.79 0.21 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="aisle_mark_5">
+        <pose>0.98 2.37 0.003 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.42 0.046 0.004</size></box></geometry>
+          <material><ambient>0.97 0.79 0.21 1</ambient><diffuse>0.97 0.79 0.21 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="aisle_mark_6">
+        <pose>1.64 2.37 0.003 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.42 0.046 0.004</size></box></geometry>
+          <material><ambient>0.97 0.79 0.21 1</ambient><diffuse>0.97 0.79 0.21 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="aisle_mark_7">
+        <pose>2.3 2.37 0.003 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.42 0.046 0.004</size></box></geometry>
+          <material><ambient>0.97 0.79 0.21 1</ambient><diffuse>0.97 0.79 0.21 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- A packed bottom shelf blocks the aisle; upper inventory is drawn separately. -->
+    <model name="west_storage_rack">
+      <static>true</static>
+      <link name="inventory_at_lidar_height">
+        <pose>-0.45 -0.43 0.15 0 0 0</pose>
+        <collision name="body"><geometry><box><size>0.54 2.5 0.3</size></box></geometry></collision>
+        <visual name="surface">
+          <geometry><box><size>0.54 2.5 0.3</size></box></geometry>
+          <material><ambient>0.72 0.50 0.27 1</ambient><diffuse>0.72 0.50 0.27 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="middle_shelf">
+        <pose>-0.45 -0.43 0.34 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.54 2.5 0.06</size></box></geometry>
+          <material><ambient>0.16 0.29 0.42 1</ambient><diffuse>0.16 0.29 0.42 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="middle_left_beam">
+        <pose>-0.7 -0.43 0.352 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.044 2.5 0.055</size></box></geometry>
+          <material><ambient>0.88 0.39 0.08 1</ambient><diffuse>0.88 0.39 0.08 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="middle_right_beam">
+        <pose>-0.2 -0.43 0.352 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.044 2.5 0.055</size></box></geometry>
+          <material><ambient>0.88 0.39 0.08 1</ambient><diffuse>0.88 0.39 0.08 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="top_shelf">
+        <pose>-0.45 -0.43 0.76 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.54 2.5 0.06</size></box></geometry>
+          <material><ambient>0.16 0.29 0.42 1</ambient><diffuse>0.16 0.29 0.42 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="top_left_beam">
+        <pose>-0.7 -0.43 0.772 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.044 2.5 0.055</size></box></geometry>
+          <material><ambient>0.88 0.39 0.08 1</ambient><diffuse>0.88 0.39 0.08 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="top_right_beam">
+        <pose>-0.2 -0.43 0.772 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.044 2.5 0.055</size></box></geometry>
+          <material><ambient>0.88 0.39 0.08 1</ambient><diffuse>0.88 0.39 0.08 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="upright_0">
+        <pose>-0.696 -1.65 0.46 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.047 0.052 0.68</size></box></geometry>
+          <material><ambient>0.16 0.29 0.42 1</ambient><diffuse>0.16 0.29 0.42 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="upright_1">
+        <pose>-0.696 0.79 0.46 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.047 0.052 0.68</size></box></geometry>
+          <material><ambient>0.16 0.29 0.42 1</ambient><diffuse>0.16 0.29 0.42 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="upright_2">
+        <pose>-0.204 -1.65 0.46 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.047 0.052 0.68</size></box></geometry>
+          <material><ambient>0.16 0.29 0.42 1</ambient><diffuse>0.16 0.29 0.42 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="upright_3">
+        <pose>-0.204 0.79 0.46 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.047 0.052 0.68</size></box></geometry>
+          <material><ambient>0.16 0.29 0.42 1</ambient><diffuse>0.16 0.29 0.42 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="upper_stock_0">
+        <pose>-0.45 -1.23 0.49 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.44 0.625 0.24</size></box></geometry>
+          <material><ambient>0.72 0.50 0.27 1</ambient><diffuse>0.72 0.50 0.27 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="upper_stock_1">
+        <pose>-0.45 -0.43 0.525 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.44 0.625 0.31</size></box></geometry>
+          <material><ambient>0.21 0.48 0.63 1</ambient><diffuse>0.21 0.48 0.63 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="upper_stock_2">
+        <pose>-0.45 0.37 0.49 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.44 0.625 0.24</size></box></geometry>
+          <material><ambient>0.58 0.40 0.25 1</ambient><diffuse>0.58 0.40 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- A packed bottom shelf blocks the aisle; upper inventory is drawn separately. -->
+    <model name="east_storage_rack">
+      <static>true</static>
+      <link name="inventory_at_lidar_height">
+        <pose>1.15 0.27 0.15 0 0 0</pose>
+        <collision name="body"><geometry><box><size>0.56 2.36 0.3</size></box></geometry></collision>
+        <visual name="surface">
+          <geometry><box><size>0.56 2.36 0.3</size></box></geometry>
+          <material><ambient>0.21 0.48 0.63 1</ambient><diffuse>0.21 0.48 0.63 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="middle_shelf">
+        <pose>1.15 0.27 0.34 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.56 2.36 0.06</size></box></geometry>
+          <material><ambient>0.16 0.29 0.42 1</ambient><diffuse>0.16 0.29 0.42 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="middle_left_beam">
+        <pose>0.89 0.27 0.352 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.044 2.36 0.055</size></box></geometry>
+          <material><ambient>0.88 0.39 0.08 1</ambient><diffuse>0.88 0.39 0.08 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="middle_right_beam">
+        <pose>1.41 0.27 0.352 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.044 2.36 0.055</size></box></geometry>
+          <material><ambient>0.88 0.39 0.08 1</ambient><diffuse>0.88 0.39 0.08 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="top_shelf">
+        <pose>1.15 0.27 0.76 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.56 2.36 0.06</size></box></geometry>
+          <material><ambient>0.16 0.29 0.42 1</ambient><diffuse>0.16 0.29 0.42 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="top_left_beam">
+        <pose>0.89 0.27 0.772 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.044 2.36 0.055</size></box></geometry>
+          <material><ambient>0.88 0.39 0.08 1</ambient><diffuse>0.88 0.39 0.08 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="top_right_beam">
+        <pose>1.41 0.27 0.772 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.044 2.36 0.055</size></box></geometry>
+          <material><ambient>0.88 0.39 0.08 1</ambient><diffuse>0.88 0.39 0.08 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="upright_0">
+        <pose>0.894 -0.88 0.46 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.047 0.052 0.68</size></box></geometry>
+          <material><ambient>0.16 0.29 0.42 1</ambient><diffuse>0.16 0.29 0.42 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="upright_1">
+        <pose>0.894 1.42 0.46 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.047 0.052 0.68</size></box></geometry>
+          <material><ambient>0.16 0.29 0.42 1</ambient><diffuse>0.16 0.29 0.42 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="upright_2">
+        <pose>1.406 -0.88 0.46 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.047 0.052 0.68</size></box></geometry>
+          <material><ambient>0.16 0.29 0.42 1</ambient><diffuse>0.16 0.29 0.42 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="upright_3">
+        <pose>1.406 1.42 0.46 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.047 0.052 0.68</size></box></geometry>
+          <material><ambient>0.16 0.29 0.42 1</ambient><diffuse>0.16 0.29 0.42 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="upper_stock_0">
+        <pose>1.15 -0.4852 0.49 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.46 0.59 0.24</size></box></geometry>
+          <material><ambient>0.21 0.48 0.63 1</ambient><diffuse>0.21 0.48 0.63 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="upper_stock_1">
+        <pose>1.15 0.27 0.525 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.46 0.59 0.31</size></box></geometry>
+          <material><ambient>0.21 0.48 0.63 1</ambient><diffuse>0.21 0.48 0.63 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="upper_stock_2">
+        <pose>1.15 1.0252 0.49 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.46 0.59 0.24</size></box></geometry>
+          <material><ambient>0.58 0.40 0.25 1</ambient><diffuse>0.58 0.40 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="receiving_pallet">
+      <static>true</static>
+      <link name="pallet_deck">
+        <pose>-2.75 0.55 0.045 0 0 0</pose>
+        <collision name="body"><geometry><box><size>0.58 0.58 0.09</size></box></geometry></collision>
+        <visual name="surface">
+          <geometry><box><size>0.58 0.58 0.09</size></box></geometry>
+          <material><ambient>0.44 0.31 0.19 1</ambient><diffuse>0.44 0.31 0.19 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="wrapped_cargo">
+        <pose>-2.75 0.55 0.29 0 0 0</pose>
+        <collision name="body"><geometry><box><size>0.58 0.58 0.4</size></box></geometry></collision>
+        <visual name="surface">
+          <geometry><box><size>0.58 0.58 0.4</size></box></geometry>
+          <material><ambient>0.72 0.50 0.27 1</ambient><diffuse>0.72 0.50 0.27 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="strap_0">
+        <pose>-2.75 0.3992 0.492 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.58 0.035 0.004</size></box></geometry>
+          <material><ambient>0.97 0.79 0.21 1</ambient><diffuse>0.97 0.79 0.21 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="strap_1">
+        <pose>-2.75 0.7008 0.492 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.58 0.035 0.004</size></box></geometry>
+          <material><ambient>0.97 0.79 0.21 1</ambient><diffuse>0.97 0.79 0.21 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="outbound_pallet">
+      <static>true</static>
+      <link name="pallet_deck">
+        <pose>2.85 -1.32 0.045 0 0 0</pose>
+        <collision name="body"><geometry><box><size>0.72 0.68 0.09</size></box></geometry></collision>
+        <visual name="surface">
+          <geometry><box><size>0.72 0.68 0.09</size></box></geometry>
+          <material><ambient>0.44 0.31 0.19 1</ambient><diffuse>0.44 0.31 0.19 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="wrapped_cargo">
+        <pose>2.85 -1.32 0.29 0 0 0</pose>
+        <collision name="body"><geometry><box><size>0.72 0.68 0.4</size></box></geometry></collision>
+        <visual name="surface">
+          <geometry><box><size>0.72 0.68 0.4</size></box></geometry>
+          <material><ambient>0.58 0.40 0.25 1</ambient><diffuse>0.58 0.40 0.25 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="strap_0">
+        <pose>2.85 -1.4968 0.492 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.72 0.035 0.004</size></box></geometry>
+          <material><ambient>0.97 0.79 0.21 1</ambient><diffuse>0.97 0.79 0.21 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="strap_1">
+        <pose>2.85 -1.1432 0.492 0 0 0</pose>
+        <visual name="surface">
+          <geometry><box><size>0.72 0.035 0.004</size></box></geometry>
+          <material><ambient>0.97 0.79 0.21 1</ambient><diffuse>0.97 0.79 0.21 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

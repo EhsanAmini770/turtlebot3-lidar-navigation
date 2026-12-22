@@ -1,0 +1,66 @@
+world: team_world_a.world
+map: team_world_a.pkl
+frame: map
+goal_tolerance_m: 0.15
+stop_linear_eps_mps: 0.01
+stop_angular_eps_rps: 0.05
+stop_dwell_s: 1.0
+required_center_clearance_m: 0.18
+scenarios:
+  A:
+    start: [0.0, 0.0, 0.0]
+    goal: [-1.55, 0.95, 0.0]
+    timeout_s: 65
+    check: Static route around the north screen.
+  B:
+    start: [2.55, -1.10, 0.0]
+    goal: [2.55, 1.10, 0.0]
+    timeout_s: 65
+    check: Traverse the east lane between the far crate and wall.
+  C:
+    start: [0.0, 0.0, 0.0]
+    goal: [0.90, 0.10, 0.0]
+    timeout_s: 75
+    check: Legacy crate route used in the original headless trials.
+    inserted_crate_center_xy_m: [0.53, -0.10]
+    inserted_crate_size_m: [0.12, 0.48, 0.50]
+  C2:
+    start: [0.0, 0.0, 0.0]
+    goal: [0.82, 0.12, 0.0]
+    timeout_s: 75
+    check: Insert the crate across the initial route and detour to a goal with more space from the near crate.
+    inserted_crate_center_xy_m: [0.53, -0.10]
+    inserted_crate_size_m: [0.12, 0.48, 0.50]
+  C_NEG:
+    start: [0.0, 0.0, 0.0]
+    goal: [1.45, 0.0, 0.0]
+    timeout_s: 10
+    check: The target is inside the near crate. Expect plan_failed with zero motion.
+  C_OUT:
+    start: [0.0, 0.0, 0.0]
+    goal: [8.0, 0.0, 0.0]
+    timeout_s: 10
+    check: The target is beyond the map boundary. Expect plan_failed with zero motion.
+  D_CORNER:
+    start: [2.45, -1.65, 0.0]
+    goal: [-2.45, 1.65, 0.0]
+    timeout_s: 150
+    check: Travel from the southeast corner to the northwest corner around both partitions.
+  D_REPLAN:
+    start: [2.45, -1.65, 0.0]
+    goal: [-2.45, 1.65, 0.0]
+    timeout_s: 150
+    check: Add a crate across the active corner route, then measure stopping, replanning and arrival.
+    inserted_crate_center_xy_m: [0.22, 0.74]
+    inserted_crate_size_m: [0.32, 0.32, 0.50]
+    insert_within_center_to_box_m: 0.34
+  D_MOVING:
+    start: [2.45, -1.65, 0.0]
+    goal: [-2.45, 1.65, 0.0]
+    timeout_s: 150
+    check: Drive a crate from off the route across the active plan and observe clearance, replanning and arrival.
+    crate_start_xy_m: [0.70, 0.26]
+    crate_end_xy_m: [-0.36, 1.32]
+    crate_size_m: [0.32, 0.32, 0.50]
+    crate_speed_mps: 0.18
+    spawn_within_center_to_crossing_box_m: 0.72
